@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ALL TOOLS BAYZ 8E</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: black; color: white; margin: 0; font-family: Arial; }
+      .header { background: white; color: #8b5cf6; text-align: center; padding: 10px; margin: 8px; border-radius: 12px; font-weight: bold; font-size: 18px; }
+      .banner { width: 100%; height: 180px; object-fit: cover; }
+      .btn { background: #7c3aed; color: white; border: none; border-radius: 12px; padding: 15px; width: 100%; font-size: 14px; cursor: pointer; margin-bottom: 10px; }
+      .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 10px; }
+      .label { text-align: center; font-size: 11px; margin-top: 4px; }
+      .tools { background: white; color: black; padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header">ALL TOOLS BAYZ 8E</div>
+
+    <!-- DEFAULT PAKE GAMBAR LU -->
+    <img id="banner" src="CONTOH AJA CUY.jpg" class="banner">
+
+    <div style="padding: 5px 10px; font-size: 12px;">
+        Ganti Banner: <input type="file" id="bannerInput" accept="image/*">
+    </div>
+
+    <div class="tools">SEMUA TOOLS</div>
+
+    <div class="grid3">
+        <div>
+            <button class="btn" onclick="window.open('https://snapinsta.app/id','_blank')">
+                📷<br>Instagram
+            </button>
+            <div class="label">FITUR INSTAGRAM</div>
+        </div>
+
+        <div>
+            <button class="btn" onclick="window.open('https://ssstik.io/id','_blank')">
+                🎵<br>TikTok
+            </button>
+            <div class="label">FITUR SSSTIKTOK</div>
+        </div>
+
+        <div>
+            <button class="btn" onclick="bukaManga()">
+                📚<br>Manga
+            </button>
+            <div class="label">FITUR MANGA</div>
+        </div>
+    </div>
+
+    <div style="padding: 0 10px;">
+        <button class="btn" onclick="bukaGames()">GAMES🎮🕹️</button>
+
+        <button class="btn" onclick="bukaAI()">FITUR CHAT A.I</button>
+
+        <!-- TOMBOL BARU SOUND MEME -->
+        <button class="btn" onclick="window.open('https://www.myinstants.com','_blank')">SOUND MEME▶️</button>
+    </div>
+
+<script>
+// Biar banner ga kereset pas balik dari ssstik
+if(localStorage.getItem('banner')){
+    document.getElementById('banner').src = localStorage.getItem('banner');
+}
+
+document.getElementById('bannerInput').onchange = function(e){
+    var file = e.target.files[0];
+    if(file){
+        var url = URL.createObjectURL(file);
+        document.getElementById('banner').src = url;
+        localStorage.setItem('banner', url); // simpan biar ga ilang
+    }
+}
+
+// FITUR LAIN
+function bukaManga(){
+    window.open('https://mangatoon.mobi/id', '_blank');
+}
+function bukaGames(){
+    window.open('https://poki.com', '_blank');
+}
+function bukaAI(){
+    window.open('https://chatgpt.com', '_blank');
+}
+</script>
+
+</body>
+</html>
